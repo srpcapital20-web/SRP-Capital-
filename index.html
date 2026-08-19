@@ -1,77 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRP Capital - Quick Enquiry</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f4f6f9;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#172238;
+}
+
+.top{
+  background:#102d47;
+  color:#fff;
+  padding:24px 20px;
+}
+
+.top-inner{
+  max-width:680px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+}
+
+.brand-wrap{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:64px;
+  height:64px;
+  object-fit:contain;
+  background:#fff;
+  border-radius:50%;
+  padding:2px;
+}
+
+.brand{
+  font-size:31px;
+  font-weight:700;
+  letter-spacing:.3px;
+}
+
+.tag{
+  font-size:15px;
+  color:#d9e2eb;
+  margin-top:5px;
+}
+
+.phone{
+  font-size:18px;
+  white-space:nowrap;
+}
+
+.hero{
+  background:linear-gradient(135deg,#174a70,#22658f);
+  color:#fff;
+  text-align:center;
+  padding:48px 22px 55px;
+}
+
+.hero-copy{
+  max-width:760px;
+  margin:auto;
+}
+
+.hero h1{
+  font-size:40px;
+  margin:0 0 18px;
+}
+
+.hero p{
+  font-size:19px;
+  line-height:1.55;
+  max-width:590px;
+  margin:0 auto 28px;
+}
+
+.hero button{
+  background:#fff;
+  border:0;
+  border-radius:14px;
+  padding:16px 30px;
+  font-size:18px;
+  font-weight:700;
+  color:#17324b;
+  cursor:pointer;
+}
+
+.wrap{
+  max-width:680px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.card{
+  background:#fff;
+  border-radius:24px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(20,40,60,.08);
+}
+
+h2{
+  font-size:30px;
+  margin:0 0 8px;
+}
+
+.sub{
+  color:#697586;
+  margin:0 0 24px;
+}
+
+label{
+  display:block;
+  font-size:17px;
+  margin:17px 0 8px;
+}
+
+input,
+select{
+  width:100%;
+  padding:16px;
+  border:1px solid #d6dbe1;
+  border-radius:13px;
+  font-size:16px;
+  background:#fff;
+}
+
+input:focus,
+select:focus{
+  outline:2px solid #8db4d0;
+  border-color:#6c9bbd;
+}
+
+.consent{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin:20px 0;
+  font-size:15px;
+  line-height:1.4;
+}
+
+.consent input{
+  width:20px;
+  height:20px;
+  margin-top:2px;
+}
+
+.submit{
+  width:100%;
+  padding:17px;
+  border:0;
+  border-radius:13px;
+  background:#102d47;
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.submit:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
+
+.note{
+  font-size:12px;
+  color:#737b87;
+  margin-top:16px;
+  line-height:1.5;
+}
+
+.success{
+  display:none;
+  background:#e9f7ee;
+  color:#176b38;
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:18px;
+}
+
+.contact-card{
+  max-width:680px;
+  margin:28px auto 0;
+  padding:0 18px;
+}
+
+.contact-card-inner{
+  background:#fff;
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(20,40,60,.08);
+}
+
+.contact-card-inner h2{
+  margin:0 0 10px;
+  font-size:25px;
+}
+
+.contact-card-inner p{
+  margin:0;
+  color:#697586;
+  font-size:17px;
+}
+
+.cards{
+  max-width:1050px;
+  margin:30px auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  padding:0 18px;
+}
+
+.info-card{
+  background:#fff;
+  border-radius:22px;
+  padding:28px;
+  box-shadow:0 8px 28px rgba(20,40,60,.08);
+}
+
+.info-card h3{
+  font-size:23px;
+  margin:0 0 10px;
+}
+
+.info-card p{
+  margin:0;
+  color:#596575;
+  font-size:16px;
+}
+
+.contact-strip{
+  max-width:1050px;
+  margin:25px auto 5px;
+  background:#102d47;
+  color:#fff;
+  border-radius:18px;
+  padding:20px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.contact-strip strong{
+  font-size:20px;
+}
+
+.contact-strip a{
+  color:#fff;
+  text-decoration:none;
+  font-size:24px;
+  font-weight:700;
+}
+
+footer{
+  margin-top:40px;
+  background:#102d47;
+  color:#dbe5ee;
+  text-align:center;
+  padding:28px 18px;
+  display:grid;
+  gap:8px;
+}
+
+footer strong{
+  color:#fff;
+  font-size:22px;
+}
+
+footer a{
+  color:#fff;
+}
+
+@media(max-width:800px){
+  .cards{
+    grid-template-columns:1fr;
+  }
+
+  .contact-strip{
+    margin-left:18px;
+    margin-right:18px;
+  }
+
+  .contact-strip a{
+    font-size:18px;
+  }
+}
+
+@media(max-width:600px){
+  .top-inner{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .brand{
+    font-size:29px;
+  }
+
+  .phone{
+    font-size:16px;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+
+  .hero p{
+    font-size:17px;
+  }
+
+  .card{
+    padding:22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="top-inner">
+
+    <div class="brand-wrap">
+
+      <img
+        class="logo"
+        src="srp-logo.jpg"
+        alt="SRP Capital Logo"
+      >
+
+      <div>
+        <div class="brand">SRP CAPITAL</div>
+        <div class="tag">Your Loan Assistance Partner</div>
+      </div>
+
+    </div>
+
+    <div class="phone">
+      📞 9372539197
+    </div>
+
+  </div>
+</header>
+
+
+<section class="hero">
+
+  <div class="hero-copy">
+
+    <h1>Personal Loan Assistance</h1>
+
+    <p>
+      Looking for a personal loan?
+      Submit your basic details and connect with
+      SRP CAPITAL for loan assistance.
+    </p>
+
+    <button
+      onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})"
+    >
+      CHECK ELIGIBILITY
+    </button>
+
+  </div>
+
+</section>
+
+
+<div class="contact-card">
+
+  <div class="contact-card-inner">
+
+    <h2>Contact with SRP Capital</h2>
+
+    <p>
+      Connect with SRP Capital for loan assistance
+      and enquiry support.
+    </p>
+
+  </div>
+
+</div>
+
+
+<main class="wrap">
+
+  <div class="card" id="form">
+
+    <div class="success" id="success">
+      Enquiry submitted successfully.
+    </div>
+
+    <h2>Quick Enquiry</h2>
+
+    <p class="sub">
+      Fill in your basic details and our team can
+      contact you regarding your loan enquiry.
+    </p>
+
+
+    <form id="enquiryForm">
+
+      <label for="name">Full Name</label>
+
+      <input
+        id="name"
+        name="name"
+        placeholder="Enter your name"
+        required
+      >
+
+
+      <label for="mobile">Mobile Number</label>
+
+      <input
+        id="mobile"
+        name="mobile"
+        inputmode="numeric"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        placeholder="10-digit mobile number"
+        required
+      >
+
+
+      <label for="city">City</label>
+
+      <input
+        id="city"
+        name="city"
+        value="Navi Mumbai"
+        placeholder="Enter your city"
+        required
+      >
+
+
+      <label for="loan">Loan Type</label>
+
+      <select id="loan" name="loan" required>
+
+        <option value="">
+          Select loan type
+        </option>
+
+        <option>Personal Loan</option>
+        <option>Business Loan</option>
+        <option>Home Loan</option>
+        <option>Vehicle Loan</option>
+        <option>Loan Against Property</option>
+        <option>Other</option>
+
+      </select>
+
+
+      <label for="employment">
+        Employment Type
+      </label>
+
+      <select id="employment" name="employment" required>
+
+        <option value="">
+          Select
+        </option>
+
+        <option>Salaried</option>
+        <option>Self-employed</option>
+        <option>Business</option>
+        <option>Other</option>
+
+      </select>
+
+
+      <label for="reference">
+        Reference
+      </label>
+
+      <select id="reference" name="reference" required>
+
+        <option value="">
+          Select Reference
+        </option>
+
+        <option>Omkar Shrungare</option>
+        <option>Krishna Pawar</option>
+        <option>Sakshi Shinde</option>
+        <option>Rutuja Nagpure</option>
+        <option>Tejas Shinde</option>
+
+      </select>
+
+
+      <label for="income">
+        Monthly Income
+      </label>
+
+      <input
+        id="income"
+        name="income"
+        inputmode="numeric"
+        placeholder="₹ Monthly income"
+        required
+      >
+
+
+      <label for="amount">
+        Required Loan Amount
+      </label>
+
+      <input
+        id="amount"
+        name="amount"
+        inputmode="numeric"
+        placeholder="₹ Required amount"
+        required
+      >
+
+
+      <label for="emi">
+        Existing EMI
+      </label>
+
+      <input
+        id="emi"
+        name="emi"
+        inputmode="numeric"
+        placeholder="₹ Existing EMI (if any)"
+      >
+
+
+      <label class="consent">
+
+        <input
+          type="checkbox"
+          id="consent"
+          required
+        >
+
+        <span>
+          I consent to being contacted regarding
+          my loan enquiry.
+        </span>
+
+      </label>
+
+
+      <button
+        class="submit"
+        type="submit"
+      >
+        SUBMIT ENQUIRY
+      </button>
+
+
+      <div class="note">
+
+        This form is for loan enquiry/assistance.
+        Loan approval, interest rates and terms are
+        subject to the applicable lender's eligibility,
+        verification and policies.
+
+      </div>
+
+    </form>
+
+  </div>
+
+</main>
+
+
+<section class="cards">
+
+  <div class="info-card">
+
+    <h3>Personal Loan</h3>
+
+    <p>
+      Get assistance with your personal loan enquiry
+      based on your eligibility and requirements.
+    </p>
+
+  </div>
+
+
+  <div class="info-card">
+
+    <h3>Business Loan</h3>
+
+    <p>
+      Loan assistance for eligible business and
+      self-employed customers.
+    </p>
+
+  </div>
+
+
+  <div class="info-card">
+
+    <h3>Loan Against Property</h3>
+
+    <p>
+      Explore loan assistance options against
+      eligible property.
+    </p>
+
+  </div>
+
+</section>
+
+
+<div class="contact-strip">
+
+  <div>
+    <strong>Need Loan Assistance?</strong>
+  </div>
+
+  <div>
+    📞
+    <a href="tel:9372539197">
+      9372539197
+    </a>
+  </div>
+
+</div>
+
+
+<footer>
+
+  <div>
+    <strong>SRP CAPITAL</strong>
+    — Your Loan Assistance Partner
+  </div>
+
+  <div>
+    📞
+    <a href="tel:9372539197">
+      9372539197
+    </a>
+
+    &nbsp; | &nbsp;
+
+    📍 Navi Mumbai, Maharashtra
+  </div>
+
+  <small>
+    Loan enquiry/assistance only.
+    Approval, interest rates and terms are subject
+    to the applicable lender's eligibility and policies.
+  </small>
+
+</footer>
+
+
 <script>
+
+/* ==========================================
+   GOOGLE APPS SCRIPT URL
+   ========================================== */
+
 const GOOGLE_SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycby-jBHcHFhH4vZqaiNJ_WJ7YaJuc1uSmCzYhNRAK9-1CieCCn-_4ouaUZrPijqCmEAk/exec";
 
+
+/* ==========================================
+   WHATSAPP NUMBER
+   ========================================== */
+
 const WHATSAPP_NUMBER = "919372539197";
 
-document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+
+/* ==========================================
+   FORM SUBMIT
+   ========================================== */
+
+document
+.getElementById("enquiryForm")
+.addEventListener("submit", function(e){
 
   e.preventDefault();
 
+
+  /* GET FORM DATA */
+
   const data = {
-    name: document.getElementById("name").value.trim(),
-    mobile: document.getElementById("mobile").value.trim(),
-    city: document.getElementById("city").value.trim(),
-    loan: document.getElementById("loan").value,
-    employment: document.getElementById("employment").value,
-    reference: document.getElementById("reference").value,
-    income: document.getElementById("income").value.trim(),
-    amount: document.getElementById("amount").value.trim(),
-    emi: document.getElementById("emi").value.trim() || "N/A"
+
+    name:
+      document.getElementById("name").value.trim(),
+
+    mobile:
+      document.getElementById("mobile").value.trim(),
+
+    city:
+      document.getElementById("city").value.trim(),
+
+    loan:
+      document.getElementById("loan").value,
+
+    employment:
+      document.getElementById("employment").value,
+
+    reference:
+      document.getElementById("reference").value,
+
+    income:
+      document.getElementById("income").value.trim(),
+
+    amount:
+      document.getElementById("amount").value.trim(),
+
+    emi:
+      document.getElementById("emi").value.trim() || "N/A"
+
   };
 
-  if (!/^[0-9]{10}$/.test(data.mobile)) {
-    alert("Please enter a valid 10-digit mobile number.");
+
+  /* MOBILE VALIDATION */
+
+  if(!/^[0-9]{10}$/.test(data.mobile)){
+
+    alert(
+      "Please enter a valid 10-digit mobile number."
+    );
+
     return;
+
   }
 
-  const button = document.querySelector(".submit");
+
+  /* BUTTON */
+
+  const button =
+    document.querySelector(".submit");
 
   button.disabled = true;
-  button.textContent = "SUBMITTING...";
 
-  /*
-    Google Apps Script ला data पाठवणे
-  */
+  button.textContent =
+    "SUBMITTING...";
 
-  const params = new URLSearchParams();
+
+  /* ==========================================
+     SEND DATA TO GOOGLE SHEET
+     ========================================== */
+
+  const params =
+    new URLSearchParams();
+
 
   params.append("name", data.name);
+
   params.append("mobile", data.mobile);
+
   params.append("city", data.city);
+
   params.append("loan", data.loan);
+
   params.append("employment", data.employment);
+
   params.append("reference", data.reference);
+
   params.append("income", data.income);
+
   params.append("amount", data.amount);
+
   params.append("emi", data.emi);
 
+
   const googleURL =
-    GOOGLE_SCRIPT_URL + "?" + params.toString();
+    GOOGLE_SCRIPT_URL +
+    "?" +
+    params.toString();
+
 
   /*
-    Lead Google Sheet मध्ये save होईल
+    Google Apps Script ला GET request
   */
 
-  fetch(googleURL, {
-    method: "GET",
-    mode: "no-cors"
-  });
+  fetch(
+    googleURL,
+    {
+      method:"GET",
+      mode:"no-cors"
+    }
+  );
 
-  /*
-    Success message
-  */
 
-  document.getElementById("success").style.display = "block";
+  /* ==========================================
+     SUCCESS MESSAGE
+     ========================================== */
 
-  document.getElementById("success").textContent =
-    "Enquiry submitted successfully. WhatsApp will open now.";
+  document
+    .getElementById("success")
+    .style.display = "block";
 
-  /*
-    WhatsApp message
-  */
+  document
+    .getElementById("success")
+    .textContent =
+      "Enquiry submitted successfully. WhatsApp will open now.";
+
+
+  /* ==========================================
+     WHATSAPP MESSAGE
+     ========================================== */
 
   const message =
+
 `SRP CAPITAL - Quick Loan Enquiry
 
 Full Name: ${data.name}
@@ -86,33 +829,50 @@ Existing EMI: ₹${data.emi}
 
 Customer has consented to be contacted regarding this loan enquiry.`;
 
-  /*
-    WhatsApp open
-  */
 
-  setTimeout(function() {
+  /* ==========================================
+     OPEN WHATSAPP
+     ========================================== */
+
+  setTimeout(function(){
 
     window.open(
+
       "https://wa.me/" +
       WHATSAPP_NUMBER +
       "?text=" +
       encodeURIComponent(message),
+
       "_blank"
+
     );
 
-  }, 500);
+  },500);
 
-  /*
-    Form reset
-  */
 
-  document.getElementById("enquiryForm").reset();
+  /* RESET FORM */
 
-  document.getElementById("city").value =
-    "Navi Mumbai";
+  document
+    .getElementById("enquiryForm")
+    .reset();
+
+
+  document
+    .getElementById("city")
+    .value =
+      "Navi Mumbai";
+
+
+  /* RESET BUTTON */
 
   button.disabled = false;
-  button.textContent = "SUBMIT ENQUIRY";
+
+  button.textContent =
+    "SUBMIT ENQUIRY";
 
 });
+
 </script>
+
+</body>
+</html>
